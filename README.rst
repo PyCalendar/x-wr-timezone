@@ -246,28 +246,9 @@ how to go about it.
 Changelog
 ---------
 
-- v4.0.0
-
-  - Make ``click`` optional for library users.
-  - Add a ``cli`` extra for installing the command line interface.
-  - Document ``pip install x-wr-timezone[cli]`` for command line usage.
-  - Remove support for Python 3.9 and 3.10.
-  - Add support for Python 3.14 and 3.15.
-
-- v3.0.2
-
-  - Remove the deprecated ``setuptools.command.test`` import and the ``tests_require`` option from ``setup.py``.
-  - Import ``Command`` from ``setuptools`` instead of ``distutils``, which was removed in Python 3.12.
-  - Add ``setuptools`` to ``test-requirements.txt`` because the tests import ``setup.py``.
-  - Include ``test/conftest.py`` and the ``test/calendars`` fixtures in the source distribution,
-    so that the tests can run from the sdist, e.g. when building distribution packages.
-
-- v3.0.1
-
-  - Reintroduce ``CalendarWalker.is_UTC()`` as a compatibility hook backed by ``icalendar.is_utc()``.
-
 - v3.0.0
 
+  - Reintroduce ``CalendarWalker.is_UTC()`` as a compatibility hook backed by ``icalendar.is_utc()``.
   - Handle calendars that provide multiple ``X-WR-TIMEZONE`` values.
     If all values match, use the repeated timezone; if values conflict,
     ignore them because the target timezone is ambiguous.
@@ -275,6 +256,16 @@ Changelog
   - Remove ``is_UTC()`` from ``CalendarWalker``.
   - Test ``pytz.timezone("UTC")`` and ``datetime.timezone.utc`` as arguments to ``to_standard()``.
   - Add tests to ensure ``DTSTAMP``, ``CREATED``, ``LAST-MODIFIED``, ``TRIGGER`` and ``ACKNOWLEDGED`` are not converted.
+  - Remove the deprecated ``setuptools.command.test`` import and the ``tests_require`` option from ``setup.py``.
+  - Import ``Command`` from ``setuptools`` instead of ``distutils``, which was removed in Python 3.12.
+  - Add ``setuptools`` to ``test-requirements.txt`` because the tests import ``setup.py``.
+  - Include ``test/conftest.py`` and the ``test/calendars`` fixtures in the source distribution,
+    so that the tests can run from the sdist, e.g. when building distribution packages.
+  - Make ``click`` optional for library users.
+  - Add a ``cli`` extra for installing the command line interface.
+  - Document ``pip install x-wr-timezone[cli]`` for command line usage.
+  - Remove support for Python 3.9 and 3.10.
+  - Add support for Python 3.14 and 3.15.
 
 - v2.0.1
 
