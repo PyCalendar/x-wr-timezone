@@ -1,5 +1,6 @@
 """This test converts example calendars"""
 import datetime
+import icalendar
 import pytest
 import x_wr_timezone
 import zoneinfo
@@ -144,3 +145,10 @@ def test_duplicate_conflicting_x_wr_timezone_values_are_ignored(calendars):
         ("DTSTART", "20240101T120000Z"),
         "Conflicting time zones are ignored.",
     )
+
+
+def test_invalid_timezone_parameter_still_fails(calendars):
+    calendar = calendars["single-events-DTSTART-DTEND.in.ics"].as_icalendar()
+
+    with pytest.raises(zoneinfo.ZoneInfoNotFoundError):
+        x_wr_timezone.to_standard(calendar, timezone="d6708488efb330c0")
