@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "x_wr_timezone"
-version = "4.0.0"
-description = "Repair Google Calendar - This Python module and program makes ICS/iCalendar files using X-WR-TIMEZONE compatible with the RFC 5545 standard."
+version = "3.0.0"
+description = "Repair Google Calendar - This Python module and CLI program makes ICS/iCalendar files using X-WR-TIMEZONE compatible with the RFC 5545 standard."
 readme = "README.rst"
 license = "LGPL-3.0-or-later"
 license-files = ["LICENSE"]
