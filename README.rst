@@ -203,14 +203,16 @@ New Releases
 To release new versions,
 
 1. edit the Changelog Section
-2. edit setup.py, the ``__version__`` variable
+2. edit pyproject.toml, the ``version`` in the ``[project]`` section
 3. create a commit and push it
 4. Wait for `CI tests <https://github.com/pycalendar/x-wr-timezone/actions/workflows/tests.yml>`_ to finish the build.
-5. run
+5. tag the version on the ``main`` branch and push the tag to deploy it, e.g. for version 4.0.0:
 
    .. code-block:: shell
 
-       python3 setup.py tag_and_deploy
+       git checkout main
+       git tag v4.0.0
+       git push origin v4.0.0
 6. notify the issues about their release
 
 Add/Remove a Python Version
@@ -220,7 +222,7 @@ Add/Remove a Python Version
 If you need to add or remove a Python version, you need to modify these files:
 
 - ... README.rst in the changelog section
-- ... setup.py
+- ... pyproject.toml
 - ... tox.ini
 - ... tests.yml
 
@@ -249,6 +251,8 @@ Changelog
   - Make ``click`` optional for library users.
   - Add a ``cli`` extra for installing the command line interface.
   - Document ``pip install x-wr-timezone[cli]`` for command line usage.
+  - Remove support for Python 3.9 and 3.10.
+  - Add support for Python 3.14 and 3.15.
 
 - v3.0.2
 
