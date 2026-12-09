@@ -191,7 +191,7 @@ class UTCChangingWalker(CalendarWalker):
 
 def to_standard(
         calendar : icalendar.Calendar,
-        timezone:Optional[datetime.tzinfo]=None,
+        timezone:Optional[datetime.tzinfo|str]=None,
         add_timezone_component:bool=False
     ) -> icalendar.Calendar:
     """Make a calendar that might use X-WR-TIMEZONE compatible with RFC 5545.
@@ -284,6 +284,11 @@ main.__doc__ = CLI_DOC
 
 
 __all__ = [
-    "main", "to_standard", "UTCChangingWalker", "list_is",
-    "X_WR_TIMEZONE", "CalendarWalker", "get_timezone_component",
+    "X_WR_TIMEZONE",
+    "CalendarWalker",
+    "UTCChangingWalker",
+    "get_timezone_component",
+    "list_is",
+    "main",
+    "to_standard",
 ]
