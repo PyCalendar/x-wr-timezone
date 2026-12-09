@@ -10,7 +10,7 @@ PACKAGE_NAME = "x_wr_timezone"
 HERE = os.path.abspath(os.path.dirname(__file__))
 sys.path.insert(0, HERE)  # for package import
 
-__version__ = "3.0.1"
+__version__ = "4.0.0"
 __author__ = 'Nicco Kunzmann'
 
 
@@ -116,6 +116,10 @@ required_packages = read_requirements_file("requirements.txt")
 
 SETUPTOOLS_METADATA = dict(
     install_requires=required_packages,
+    extras_require={
+        "cli": ["click"],
+    },
+    tests_require=required_test_packages,
     project_urls={
         "GitHub Sponsors": "https://github.com/sponsors/niccokunzmann",
         "Open Collective": "https://opencollective.com/open-web-calendar/",
