@@ -207,7 +207,8 @@ def to_standard(
             This can be a string like "Europe/Berlin" or "UTC" or a
             pytz.timezone or any other timezone accepted by the datetime module.
         
-        add_timezone_component: whether to add a VTIMEZONE component to the result.
+        add_timezone_component: whether to add a VTIMEZONE component if the
+            result does not already contain one with the same TZID.
     """
     timezone_from_calendar = timezone is None
     if timezone_from_calendar:
@@ -227,10 +228,13 @@ def to_standard(
         walker = UTCChangingWalker(timezone)
         result = walker.walk(result)
         if add_timezone_component:
+            component = get_timezone_component(timezone)
+            if any(tz.get("TZID") == component["TZID"] for tz in result.timezones):
+                return result
             new_cal = result.copy()
             new_cal.subcomponents = result.subcomponents[:]
             result = new_cal
-            result.subcomponents.insert(0, get_timezone_component(timezone))
+            result.subcomponents.insert(0, component)
     return result
 
 def _convert(in_file:BytesIO, out_file:BytesIO, add_timezone: bool):
