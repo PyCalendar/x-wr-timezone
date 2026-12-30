@@ -16,6 +16,7 @@ from io import BytesIO
 import sys
 import zoneinfo
 from icalendar.prop import vDDDTypes, vDDDLists
+from icalendar.timezone import tzid_from_tzinfo
 import datetime
 import icalendar
 from typing import Optional
@@ -228,13 +229,11 @@ def to_standard(
         walker = UTCChangingWalker(timezone)
         result = walker.walk(result)
         if add_timezone_component:
-            component = get_timezone_component(timezone)
-            if any(tz.get("TZID") == component["TZID"] for tz in result.timezones):
-                return result
-            new_cal = result.copy()
-            new_cal.subcomponents = result.subcomponents[:]
-            result = new_cal
-            result.subcomponents.insert(0, component)
+            tzid = tzid_from_tzinfo(timezone)
+            if tzid is None or not any(tz.get("TZID") == tzid for tz in result.timezones):
+                new_cal = result.copy()
+                new_cal.subcomponents = [get_timezone_component(timezone), *result.subcomponents]
+                result = new_cal
     return result
 
 def _convert(in_file:BytesIO, out_file:BytesIO, add_timezone: bool):
